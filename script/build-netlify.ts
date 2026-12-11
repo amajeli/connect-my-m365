@@ -17,12 +17,17 @@ async function buildNetlify() {
     platform: "node",
     target: "node20",
     bundle: true,
-    // ESM because package.json has "type": "module"; bundled CommonJS
-    // dependencies still get a working require() through the banner.
-    format: "esm",
-    outfile: "netlify/functions-dist/api.mjs",
-    banner: { js: "import { createRequire as __cr } from 'module'; const require = __cr(import.meta.url);" },
-    define: { "process.env.NODE_ENV": '"production"' },
+    // CommonJS (.cjs, since package.json has "type": "module"). Netlify's own
+    // bundler re-bundles function files to CommonJS anyway, which empties
+    // import.meta.url, so an ESM bundle crashed at load. Code that reads
+    // import.meta.url (stripe-replit-sync) gets a value built from __filename.
+    format: "cjs",
+    outfile: "netlify/functions-dist/api.cjs",
+    banner: { js: "const __importMetaUrl = require('url').pathToFileURL(__filename).href;" },
+    define: {
+      "process.env.NODE_ENV": '"production"',
+      "import.meta.url": "__importMetaUrl",
+    },
     // Optional native add-ons that pg and ws fall back from when absent.
     external: ["pg-native", "bufferutil", "utf-8-validate"],
     minify: true,
