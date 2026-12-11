@@ -24,10 +24,10 @@ export interface IStorage {
   getPrice(priceId: string): Promise<any>;
   getSubscription(subscriptionId: string): Promise<any>;
 
-  createOAuthClient(data: { clientId: string; clientSecret: string; clientName?: string; redirectUris: string[] }): Promise<any>;
+  createOAuthClient(data: { clientId: string; clientSecret: string; clientName?: string | null; redirectUris: string[] }): Promise<any>;
   getOAuthClient(clientId: string): Promise<any | undefined>;
   updateOAuthClientSecret(clientId: string, clientSecret: string): Promise<void>;
-  createOAuthCode(data: { code: string; clientId: string; userId: string; redirectUri: string; scope?: string; expiresAt: Date; codeChallenge?: string; codeChallengeMethod?: string }): Promise<any>;
+  createOAuthCode(data: { code: string; clientId: string; userId: string; redirectUri: string; scope?: string | null; expiresAt: Date; codeChallenge?: string | null; codeChallengeMethod?: string | null }): Promise<any>;
   getOAuthCode(code: string): Promise<any | undefined>;
   markOAuthCodeUsed(code: string): Promise<void>;
   createOAuthToken(data: { accessToken: string; refreshToken?: string; clientId: string; userId: string; scope?: string; expiresAt: Date }): Promise<any>;
@@ -157,7 +157,7 @@ export class DatabaseStorage implements IStorage {
     return result.rows[0] || null;
   }
 
-  async createOAuthClient(data: { clientId: string; clientSecret: string; clientName?: string; redirectUris: string[] }): Promise<any> {
+  async createOAuthClient(data: { clientId: string; clientSecret: string; clientName?: string | null; redirectUris: string[] }): Promise<any> {
     const [created] = await db.insert(oauthClients).values(data).returning();
     return created;
   }
@@ -171,7 +171,7 @@ export class DatabaseStorage implements IStorage {
     await db.update(oauthClients).set({ clientSecret }).where(eq(oauthClients.clientId, clientId));
   }
 
-  async createOAuthCode(data: { code: string; clientId: string; userId: string; redirectUri: string; scope?: string; expiresAt: Date; codeChallenge?: string; codeChallengeMethod?: string }): Promise<any> {
+  async createOAuthCode(data: { code: string; clientId: string; userId: string; redirectUri: string; scope?: string | null; expiresAt: Date; codeChallenge?: string | null; codeChallengeMethod?: string | null }): Promise<any> {
     const [created] = await db.insert(oauthCodes).values(data).returning();
     return created;
   }

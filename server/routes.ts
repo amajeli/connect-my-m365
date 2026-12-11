@@ -221,11 +221,11 @@ export async function registerRoutes(
 
   app.delete("/api/accounts/:id", requireAuth, async (req, res) => {
     try {
-      const account = await storage.getAccount(req.params.id);
+      const account = await storage.getAccount(req.params.id as string);
       if (!account || account.userId !== req.session.userId) {
         return res.status(404).json({ message: "Account not found" });
       }
-      await storage.deleteAccount(req.params.id);
+      await storage.deleteAccount(req.params.id as string);
       res.json({ success: true });
     } catch (err: any) {
       res.status(500).json({ message: err.message });

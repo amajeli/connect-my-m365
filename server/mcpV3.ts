@@ -128,8 +128,10 @@ async function perAccount<T>(
   accounts: ConnectedAccount[],
   fn: (acct: ConnectedAccount, token: string) => Promise<T>,
 ): Promise<{ results: { acct: ConnectedAccount; value: T }[]; errors: string[] }> {
+  type Ok = { acct: ConnectedAccount; value: T };
+  type Failed = { acct: ConnectedAccount; error: string };
   const settled = await Promise.all(
-    accounts.map(async (acct) => {
+    accounts.map(async (acct): Promise<Ok | Failed> => {
       try {
         return { acct, value: await fn(acct, await getValidAccessToken(acct.id)) };
       } catch (err) {
@@ -138,8 +140,8 @@ async function perAccount<T>(
     }),
   );
   return {
-    results: settled.filter((s): s is { acct: ConnectedAccount; value: T } => !("error" in s)),
-    errors: settled.filter((s) => "error" in s).map((s) => (s as { error: string }).error),
+    results: settled.filter((s): s is Ok => !("error" in s)),
+    errors: settled.filter((s): s is Failed => "error" in s).map((s) => s.error),
   };
 }
 
