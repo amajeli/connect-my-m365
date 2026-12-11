@@ -1,0 +1,173 @@
+{
+  "about": "Server code for Connect-Me: custom API endpoints and scheduled tasks. Each file is the handler body as written; the platform adds its own wrapper (sign-in check, helpers) when it runs. Environment variable values are never included in an export; only their names are listed.",
+  "exported_at": "2026-11-23T15:50:22Z",
+  "endpoints": [
+    {
+      "file": "endpoints/post-api-connector-settings.js",
+      "method": "POST",
+      "path": "/api/connector-settings",
+      "requires_auth": true,
+      "description": "Save connector preferences and validate account-bound OneDrive folder IDs against each connected account before persisting the allowlist."
+    },
+    {
+      "file": "endpoints/get-api-drive-folders.js",
+      "method": "GET",
+      "path": "/api/drive/folders",
+      "requires_auth": true,
+      "description": "List folder choices from the signed-in user's own Microsoft OneDrive for a connected account; folder IDs are returned for account-bound allowlists."
+    },
+    {
+      "file": "endpoints/get-api-mcp-oauth-authorize.js",
+      "method": "GET",
+      "path": "/api/mcp/oauth/authorize",
+      "requires_auth": false,
+      "description": "Redirects MCP client OAuth requests to the signed-in Connect-Me authorization screen."
+    },
+    {
+      "file": "endpoints/post-api-mcp-oauth-authorize.js",
+      "method": "POST",
+      "path": "/api/mcp/oauth/authorize",
+      "requires_auth": true,
+      "description": "Authenticated OAuth authorization-code + PKCE grant for the Connect-Me MCP resource."
+    },
+    {
+      "file": "endpoints/post-api-mcp-oauth-register.js",
+      "method": "POST",
+      "path": "/api/mcp/oauth/register",
+      "requires_auth": false,
+      "description": "OAuth 2.1 dynamic client registration for MCP clients, with validated redirect URIs and a registration rate cap."
+    },
+    {
+      "file": "endpoints/post-api-mcp-oauth-token.js",
+      "method": "POST",
+      "path": "/api/mcp/oauth/token",
+      "requires_auth": false,
+      "description": "Exchanges MCP OAuth authorization codes with PKCE for short-lived access and refresh tokens, with atomic single-use refresh rotation."
+    },
+    {
+      "file": "endpoints/get-api-ms-connect.js",
+      "method": "GET",
+      "path": "/api/ms-connect",
+      "requires_auth": true,
+      "description": "Create Microsoft authorization URL and sign OAuth state. Requests ONLY the permissions the account has switched on (identity scopes always included), so no unselected permission is ever requested."
+    },
+    {
+      "file": "endpoints/post-api-ms-exchange.js",
+      "method": "POST",
+      "path": "/api/ms-exchange",
+      "requires_auth": true,
+      "description": "Reject OAuth callback scope sets containing permissions unavailable to personal accounts"
+    },
+    {
+      "file": "endpoints/get-api-ms-shared.js",
+      "method": "GET",
+      "path": "/api/ms-shared",
+      "requires_auth": true,
+      "description": "Lists configured shared mailboxes/calendars and accessible calendar candidates for a Pro subscriber after verifying current plan access and the required Microsoft delegated scopes. Returns the per-account shared target limits."
+    },
+    {
+      "file": "endpoints/post-api-ms-shared.js",
+      "method": "POST",
+      "path": "/api/ms-shared",
+      "requires_auth": true,
+      "description": "Adds or removes shared mailbox/calendar targets only for active Pro subscribers whose connected work account actually holds the corresponding delegated shared scope. Caps each account at 5 shared mailboxes and 5 shared calendars."
+    },
+    {
+      "file": "endpoints/post-api-ms-sync.js",
+      "method": "POST",
+      "path": "/api/ms-sync",
+      "requires_auth": true,
+      "description": "Incremental sync of the user's mail and calendar (own + configured shared targets) into app entities: de-duplicated by a stable key, batched writes, parallel Graph reads, and bounded row counts."
+    },
+    {
+      "file": "endpoints/post-mcp.js",
+      "method": "POST",
+      "path": "/mcp",
+      "requires_auth": false,
+      "description": "Stateless MCP Streamable HTTP endpoint. Validates OAuth-issued access tokens against their unguessable token hash and exposes Microsoft 365 tools backed by the user's own delegated Graph connection: read tools for Outlook, calendar, OneDrive and Teams, plus opt-in Teams write tools (create chats, post chat and channel messages) that only work when that account has approved the matching write scope."
+    }
+  ],
+  "scheduled_tasks": [],
+  "env_var_names": [
+    {
+      "name": "AI_PUBLIC_ACCESS",
+      "secret": false
+    },
+    {
+      "name": "CONNECTOR_FOLDER_POLICY_SECRET",
+      "secret": true
+    },
+    {
+      "name": "GRAPH_TOKEN_KEY",
+      "secret": true
+    },
+    {
+      "name": "MCP_PUBLIC_URL",
+      "secret": false
+    },
+    {
+      "name": "MICROSOFT_CLIENT_ID",
+      "secret": false
+    },
+    {
+      "name": "MICROSOFT_CLIENT_SECRET",
+      "secret": true
+    },
+    {
+      "name": "VITE_APP_ID",
+      "secret": false
+    },
+    {
+      "name": "VITE_APP_NAME",
+      "secret": false
+    },
+    {
+      "name": "VITE_APP_PREVIEW_URL",
+      "secret": false
+    },
+    {
+      "name": "VITE_APP_URL",
+      "secret": false
+    },
+    {
+      "name": "VITE_APP_VISIBILITY",
+      "secret": false
+    },
+    {
+      "name": "VITE_ENVIRONMENT",
+      "secret": false
+    },
+    {
+      "name": "VITE_MCP_ENDPOINT_URL",
+      "secret": false
+    },
+    {
+      "name": "VITE_OAUTH_CLIENT_ID",
+      "secret": false
+    },
+    {
+      "name": "VITE_OAUTH_REDIRECT_URI",
+      "secret": false
+    },
+    {
+      "name": "VITE_OWNER_ID",
+      "secret": false
+    },
+    {
+      "name": "VITE_PLAN_PRO_ANNUAL",
+      "secret": false
+    },
+    {
+      "name": "VITE_PLAN_PRO_MONTHLY",
+      "secret": false
+    },
+    {
+      "name": "VITE_PLATFORM_URL",
+      "secret": false
+    },
+    {
+      "name": "VITE_POST_LOGIN_ROUTE",
+      "secret": false
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "resource": "https://connect-my-m365.overskill.app/mcp",
+  "authorization_servers": ["https://connect-my-m365.overskill.app"],
+  "scopes_supported": ["mcp"],
+  "bearer_methods_supported": ["header"],
+  "resource_documentation": "https://connect-my-m365.overskill.app/connector-settings"
+}

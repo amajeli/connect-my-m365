@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.env
+.env.*
+*_data.json
+*_schema_and_data.sql

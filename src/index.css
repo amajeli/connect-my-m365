@@ -1,0 +1,271 @@
+@import url('https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design system for Connect-Me.
+   Palette is the imported source's own token set: Microsoft connector blue
+   (#0078D4) as primary, neutral ink/slate greys, 9/6/3px radii.
+   All colors MUST be HSL, written as bare `H S% L%` (no hsl() wrapper). */
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 24% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 24% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 24% 12%;
+    --primary: 206 100% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 20% 96%;
+    --secondary-foreground: 222 24% 16%;
+    --muted: 220 16% 95.5%;
+    --muted-foreground: 220 10% 45%;
+    --accent: 206 60% 95%;
+    --accent-foreground: 206 100% 30%;
+    --destructive: 0 72% 46%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 15% 89%;
+    --input: 220 15% 87%;
+    --ring: 206 100% 42%;
+
+    --sidebar-background: 220 22% 97.5%;
+    --sidebar-foreground: 222 24% 16%;
+    --sidebar-primary: 206 100% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 206 60% 95%;
+    --sidebar-accent-foreground: 206 100% 30%;
+    --sidebar-border: 220 15% 89%;
+    --sidebar-ring: 206 100% 42%;
+
+    /* 9px base radius — matches the source's borderRadius.lg */
+    --radius: 0.5625rem;
+
+    /* Status tokens referenced by tailwind.config.js (task.*). Kept so those
+       utilities resolve; the connector UI uses primary/muted for status. */
+    --task-complete: 152 55% 38%;
+    --task-pending: 38 92% 50%;
+    --task-high: 0 72% 50%;
+
+    --font-display: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Public Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-sans: var(--font-body);
+
+    /* Neutral elevation only — no colored glow. */
+    --shadow-elegant: 0 1px 2px hsl(222 24% 12% / 0.04), 0 8px 24px -12px hsl(222 24% 12% / 0.12);
+    --shadow-pop: 0 2px 4px hsl(222 24% 12% / 0.05), 0 16px 40px -16px hsl(222 24% 12% / 0.18);
+    --gradient-hero: radial-gradient(ellipse 70% 60% at 50% -10%, hsl(var(--primary) / 0.14), transparent 70%),
+      radial-gradient(ellipse 50% 50% at 90% 10%, hsl(206 90% 60% / 0.1), transparent 70%);
+  }
+
+  .dark {
+    --background: 222 28% 8%;
+    --foreground: 210 20% 94%;
+    --card: 222 26% 11%;
+    --card-foreground: 210 20% 94%;
+    --popover: 222 26% 11%;
+    --popover-foreground: 210 20% 94%;
+    --primary: 206 90% 55%;
+    --primary-foreground: 222 40% 8%;
+    --secondary: 222 20% 17%;
+    --secondary-foreground: 210 20% 94%;
+    --muted: 222 18% 19%;
+    --muted-foreground: 215 14% 62%;
+    --accent: 206 50% 22%;
+    --accent-foreground: 206 90% 85%;
+    --destructive: 0 62% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 222 16% 24%;
+    --input: 222 16% 26%;
+    --ring: 206 90% 55%;
+
+    --sidebar-background: 222 26% 10%;
+    --sidebar-foreground: 210 20% 92%;
+    --sidebar-primary: 206 90% 55%;
+    --sidebar-primary-foreground: 222 40% 8%;
+    --sidebar-accent: 206 50% 20%;
+    --sidebar-accent-foreground: 206 90% 88%;
+    --sidebar-border: 222 16% 22%;
+    --sidebar-ring: 206 90% 55%;
+
+    --shadow-elegant: 0 1px 2px hsl(0 0% 0% / 0.4), 0 8px 24px -12px hsl(0 0% 0% / 0.6);
+    --shadow-pop: 0 2px 4px hsl(0 0% 0% / 0.4), 0 16px 40px -16px hsl(0 0% 0% / 0.7);
+    --gradient-hero: radial-gradient(ellipse 70% 60% at 50% -10%, hsl(var(--primary) / 0.2), transparent 70%),
+      radial-gradient(ellipse 50% 50% at 90% 10%, hsl(206 90% 55% / 0.14), transparent 70%);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    text-wrap: pretty;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  img:not([data-app-icon]) {
+    outline: 1px solid rgb(0 0 0 / 0.1);
+    outline-offset: -1px;
+  }
+
+  .dark img:not([data-app-icon]) {
+    outline-color: rgb(255 255 255 / 0.1);
+  }
+}
+
+@layer base {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: rgba(148, 163, 184, 0.45);
+    border-radius: 4px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(148, 163, 184, 0.7);
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background-color: rgba(100, 116, 139, 0.5);
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(100, 116, 139, 0.75);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.45) transparent;
+  }
+
+  .dark * {
+    scrollbar-color: rgba(100, 116, 139, 0.5) transparent;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-gradient-primary {
+    background-image: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary) / 0.65));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    display: inline-block;
+  }
+
+  /* Landing hero wash — the source's flat marketing surface, warmed with a
+     single soft radial so the connector blue reads as light, not decoration. */
+  .hero-wash {
+    background-image: var(--gradient-hero);
+  }
+
+  /* Faint dot grid for the hero band (background-image, never a `background:`
+     shorthand, so it composes with utility classes). */
+  .dot-grid {
+    background-image: radial-gradient(hsl(var(--foreground) / 0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .surface-elevated {
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .surface-pop {
+    box-shadow: var(--shadow-pop);
+  }
+}
+
+/* Animation keyframes live here (never only in tailwind.config.js — those get
+   purged). Content is never hidden behind an animation: reveals run
+   `forwards` from a visible end state and reduced-motion forces opacity 1. */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.35s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.stagger-children > * {
+  animation: fade-up 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.stagger-children > *:nth-child(1) { animation-delay: 0.04s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.1s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.16s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.22s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.28s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.34s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stagger-children > *,
+  .animate-fade-up,
+  .animate-scale-in {
+    opacity: 1;
+    animation: none;
+    transform: none;
+  }
+}
+
+/* OverSkill Remix Badge styles moved to src/lib/overskill-badge.css.
+   That file is platform-owned so the AI can't drop it during theming work. */
